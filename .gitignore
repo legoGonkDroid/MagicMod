@@ -36,6 +36,7 @@ minecraft/usernamecache.json
 minecraft/servers.dat
 minecraft/servers.dat_old
 minecraft/command_history.txt
+minecraft/hotbar.nbt
 minecraft/patchouli_data.json
 minecraft/.qmenu_opened.marker
 
@@ -78,6 +79,9 @@ minecraft/kubejs/probe/
 minecraft/kubejs/*/jsconfig.json
 minecraft/kubejs/config/probe-settings.json
 .probe
+
+# --- NeoForge config backups (written when it corrects a config) ---
+minecraft/config/*.toml.bak
 
 # --- FTB Quests recovery files ---
 minecraft/config/ftbquests/quests/lang/recovery/

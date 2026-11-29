@@ -24,6 +24,27 @@
 [crafting]
 	#Don't import Ars machine recipes for items an Archwood Colonies crafter recipe already makes.
 	skip_archwood_duplicates = true
+	#Imbuement recipes costing more source than this need an Imbuement Hall of level 2.
+	#Read when recipes are imported (server start, /reload).
+	# Default: 2000
+	# Range: > 0
+	imbuement_level_2_above = 2000
+	#Imbuement recipes costing more source than this need an Imbuement Hall of level 3.
+	# Default: 5000
+	# Range: > 0
+	imbuement_level_3_above = 5000
+	#Enchanting Apparatus recipes costing more source than this need an Artificer's Hall of level 2.
+	#Read when recipes are imported (server start, /reload).
+	# Default: 5000
+	# Range: > 0
+	artificer_level_2_above = 5000
+	#Enchanting Apparatus recipes costing more source than this need an Artificer's Hall of level 3.
+	# Default: 10000
+	# Range: > 0
+	artificer_level_3_above = 10000
+	#Only give the Artificer the apparatus recipes Ars Nouveau itself ships (not addons' or other mods'),
+	#judged by the mod jar the recipe file comes from. Read when recipes are imported (server start, /reload).
+	artificer_ars_nouveau_only = true
 
 #Colony color: each MineColonies team color maps to one of the 16 dye colors.
 [colors]
@@ -54,3 +75,30 @@
 	# Default: 1.0
 	# Range: 0.0 ~ 100.0
 	keeper_efficiency = 1.0
+
+#Battlemages (Mage Towers).
+[battlemage]
+	#Ticks between casts with no Focus skill; Focus shortens it, down to half.
+	# Default: 40
+	# Range: 5 ~ 200
+	attack_delay = 40
+	#Extra Amplify augments on every battlemage attack spell, at every tier (each: +2 Harm damage).
+	# Default: 1
+	# Range: 0 ~ 5
+	bonus_amplify = 1
+	#Battlemage spells cost this fraction of their Ars mana cost.
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	mana_cost_multiplier = 0.5
+	#A battlemage heals itself (Ars Heal on Self) instead of attacking below this fraction of its health. 0 = never.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	heal_below = 0.5
+	#A battlemage steps back from any enemy closer than this many blocks (except when holding a position).
+	# Default: 6
+	# Range: 0 ~ 16
+	kite_distance = 6
+	#A battlemage out of mana falls back to its tower and returns to the fight at this fraction of its max mana.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	resume_mana = 0.5

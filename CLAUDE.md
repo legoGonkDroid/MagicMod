@@ -63,7 +63,9 @@ Source lives in `~/Projects/minecraft/mods/` (separate repos):
 - `ars_resources` — `legoGonkDroid/ArsReSources` (released on CurseForge as `ars-resources`).
 
 To test: `./gradlew build` in the mod repo, then copy `build/libs/<mod>-1.21.1-<version>.jar` into
-`minecraft/mods/` (replace the old jar). They are hand-dropped (no `.pw.toml`), so they don't ship with the pack.
+`minecraft/mods/` (replace the old jar). **Never replace the jar while MagicMod is running** (check `pgrep -a java | grep -q prism-instances/MagicMod`): the game reads classes
+from the open jar lazily, so swapping it underneath crashes on the next class it loads (`NoClassDefFoundError`,
+2026-11-28). Copy it with the game closed, or ask the user to close it first. They are hand-dropped (no `.pw.toml`), so they don't ship with the pack.
 Before a pack release, either add them through Prism's CurseForge browser (once published) or remove the jars.
 `minecraft/config/jei/client/recipe-category-sort-order.ini` picks up `ars_kingdom:arcanist` while the dev jar is in.
 
