@@ -12,8 +12,6 @@
 	recolor_transfer_particles = true
 	#Ritual particles on a dyed brazier use the brazier's dye color.
 	recolor_rituals = true
-	#Allow Wilden raids on colonies.
-	wilden_raids = true
 	#Give magelight torches, sconce flames and mage lights the colony color (Ars's own light color, not a tint).
 	dye_lights = true
 	#Building types that keep their own color inside their bounds instead of the colony color
@@ -102,3 +100,4 @@
 	# Default: 0.5
 	# Range: 0.0 ~ 1.0
 	resume_mana = 0.5
+
