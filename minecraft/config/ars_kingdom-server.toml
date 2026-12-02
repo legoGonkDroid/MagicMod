@@ -42,7 +42,7 @@
 	artificer_level_3_above = 10000
 	#Only give the Artificer the apparatus recipes Ars Nouveau itself ships (not addons' or other mods'),
 	#judged by the mod jar the recipe file comes from. Read when recipes are imported (server start, /reload).
-	artificer_ars_nouveau_only = true
+	artificer_ars_nouveau_only = false
 
 #Colony color: each MineColonies team color maps to one of the 16 dye colors.
 [colors]
@@ -101,3 +101,283 @@
 	# Range: 0.0 ~ 1.0
 	resume_mana = 0.5
 
+#Colony source store: the Heart of the Kingdom (M3a). Lists are indexed by Source Sanctum level 0-5
+#(0 = no Sanctum). Capacity = (base + citizens x per_citizen) x (1 + Sanctum Capacity research).
+[source_store]
+	#Heart capacity by Sanctum level, before citizens.
+	base_capacity = [10000, 25000, 100000, 500000, 2500000, 25000000]
+	#Capacity each citizen adds, by Sanctum level.
+	capacity_per_citizen = [0, 500, 1500, 5000, 20000, 100000]
+	#Source the keeper makes per item, multiplied by this, by Sanctum level.
+	generation_multiplier = [1.0, 1.0, 1.5, 2.0, 3.0, 5.0]
+	#Foods in #ars_kingdom:sanctum/sourceberry_foods are worth this many times their Mycelial value.
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	sourceberry_food_multiplier = 3.0
+	#A citizen waiting this long for source from the Heart shows a blocking message.
+	# Default: 60
+	# Range: 1 ~ 3600
+	source_wait_blocked_seconds = 60
+	#Where source the keeper makes goes once the Heart is full: which of the colony's source jars (any jar in its
+	#loaded claimed chunks, in a building or not) gets it. ROUND_ROBIN: each jar in turn gets overflow_per_jar.
+	#NONE: nowhere; the keeper stops while the Heart is full.
+	#Allowed Values: NONE, ROUND_ROBIN
+	overflow_algorithm = "ROUND_ROBIN"
+	#Source a jar gets per turn.
+	# Default: 1000
+	# Range: 1 ~ 1000000
+	overflow_per_jar = 1000
+
+#The Orb: big charged spells paid with a Heart's source.
+[orb]
+	#Seconds of charging per tier.
+	# Default: 0.5
+	# Range: 0.05 ~ 600.0
+	tier_seconds = 0.5
+	#A charged spell goes off by itself this many seconds after the key is released.
+	# Default: 10.0
+	# Range: 0.05 ~ 3600.0
+	hold_seconds = 10.0
+	#How much slower a charging player walks (0.7 = 70% slower).
+	# Default: 0.7
+	# Range: 0.0 ~ 1.0
+	charge_slow = 0.7
+	#Highest tier a spell can be charged to. 0 = no limit but the Heart's source.
+	# Default: 0
+	# Range: 0 ~ 10000
+	max_tier = 0
+	#Orbs work in every dimension, not only their colony's.
+	any_dimension = true
+	#Heart spells hurt everyone but their caster. Off: they spare the colony's citizens and members, teammates,
+	#their pets and summons, and other players while PvP is off.
+	friendly_fire = false
+
+	#Beam heart glyph. Each value grows by its per_tier with every tier, the first included.
+	[orb.beam]
+		#Source the first tier costs.
+		# Default: 5000.0
+		# Range: 1.0 ~ 1.0E9
+		base_cost = 5000.0
+		#Each tier costs this many times the one before.
+		# Default: 1.5
+		# Range: 1.0 ~ 100.0
+		cost_growth = 1.5
+		#Damage, twice a second.
+		# Default: 4.0
+		# Range: 0.0 ~ 1000000.0
+		damage = 4.0
+		# Default: 2.0
+		# Range: 0.0 ~ 1000000.0
+		damage_per_tier = 2.0
+		#How long it lasts.
+		# Default: 3.0
+		# Range: 0.05 ~ 600.0
+		seconds = 3.0
+		# Default: 0.5
+		# Range: 0.0 ~ 600.0
+		seconds_per_tier = 0.5
+		#Blocks; it never reaches into unloaded chunks.
+		# Default: 16.0
+		# Range: 1.0 ~ 512.0
+		range = 16.0
+		# Default: 6.0
+		# Range: 0.0 ~ 512.0
+		range_per_tier = 6.0
+		#Blocks.
+		# Default: 0.5
+		# Range: 0.1 ~ 32.0
+		radius = 0.5
+		# Default: 0.2
+		# Range: 0.0 ~ 32.0
+		radius_per_tier = 0.2
+		#Hardest block it breaks (stone 1.5, deepslate 3, obsidian 50).
+		# Default: 2.0
+		# Range: 0.0 ~ 1000000.0
+		hardness = 2.0
+		# Default: 2.5
+		# Range: 0.0 ~ 1000000.0
+		hardness_per_tier = 2.5
+		#Off: blocks stop it.
+		destroys_blocks = true
+		#Also chests, machines and so on (never colony huts or a Heart).
+		destroys_block_entities = false
+		#Broken blocks drop their items.
+		drops = false
+		#It breaks nothing on the land of the colony that pays for it.
+		spares_own_colony = true
+		#Beam form: seconds each Extend Time adds.
+		# Default: 2.0
+		# Range: 0.0 ~ 600.0
+		extend_seconds = 2.0
+		#Beam form: damage each Amplify adds.
+		# Default: 3.0
+		# Range: 0.0 ~ 1000000.0
+		amplify_damage = 3.0
+		#Beam form: blocks of range each Pierce adds.
+		# Default: 8.0
+		# Range: 0.0 ~ 512.0
+		pierce_range = 8.0
+
+	#Sword heart glyph: a sword held over the head while charging, then one 180 degree swing in front of the caster.
+	#Each value grows by its per_tier with every tier, the first included. What it may break follows [orb.beam]'s
+	#destroys_blocks, destroys_block_entities, drops and spares_own_colony.
+	[orb.sword]
+		#Source the first tier costs.
+		# Default: 5000.0
+		# Range: 1.0 ~ 1.0E9
+		base_cost = 5000.0
+		#Each tier costs this many times the one before.
+		# Default: 1.5
+		# Range: 1.0 ~ 100.0
+		cost_growth = 1.5
+		#Damage of the swing, once per creature.
+		# Default: 10.0
+		# Range: 0.0 ~ 1000000.0
+		damage = 10.0
+		# Default: 5.0
+		# Range: 0.0 ~ 1000000.0
+		damage_per_tier = 5.0
+		#Blade length in blocks, from the caster's middle: how far the swing reaches.
+		# Default: 4.0
+		# Range: 1.0 ~ 256.0
+		length = 4.0
+		# Default: 2.0
+		# Range: 0.0 ~ 256.0
+		length_per_tier = 2.0
+		#Height of the cut above and below the caster's middle, in blocks.
+		# Default: 0.5
+		# Range: 0.0 ~ 32.0
+		height = 0.5
+		# Default: 0.1
+		# Range: 0.0 ~ 32.0
+		height_per_tier = 0.1
+		#How long the swing takes (bigger swords are a little slower).
+		# Default: 0.4
+		# Range: 0.1 ~ 10.0
+		swing_seconds = 0.4
+		# Default: 0.03
+		# Range: 0.0 ~ 10.0
+		swing_seconds_per_tier = 0.03
+		#Hardest block it breaks (stone 1.5, deepslate 3, obsidian 50).
+		# Default: 2.0
+		# Range: 0.0 ~ 1000000.0
+		hardness = 2.0
+		# Default: 2.5
+		# Range: 0.0 ~ 1000000.0
+		hardness_per_tier = 2.5
+		#Knockback of the swing (grows a little with the tier, up to 3 times this).
+		# Default: 0.6
+		# Range: 0.0 ~ 10.0
+		knockback = 0.6
+		#Sword form: damage each Amplify adds.
+		# Default: 5.0
+		# Range: 0.0 ~ 1000000.0
+		amplify_damage = 5.0
+		#Sword form: blocks of length each Pierce adds.
+		# Default: 3.0
+		# Range: 0.0 ~ 256.0
+		pierce_length = 3.0
+
+	#Rain heart glyph: a circle high above the caster that, once released, rains projectiles over the ground beneath it.
+	#Each value grows by its per_tier with every tier, the first included. What it may break follows [orb.beam]'s
+	#destroys_blocks, destroys_block_entities, drops and spares_own_colony.
+	[orb.rain]
+		#Source the first tier costs.
+		# Default: 5000.0
+		# Range: 1.0 ~ 1.0E9
+		base_cost = 5000.0
+		#Each tier costs this many times the one before.
+		# Default: 1.5
+		# Range: 1.0 ~ 100.0
+		cost_growth = 1.5
+		#How high above the caster the circle is, in blocks.
+		# Default: 30.0
+		# Range: 4.0 ~ 128.0
+		height = 30.0
+		#Radius of the circle and of the area it rains on, in blocks.
+		# Default: 5.0
+		# Range: 1.0 ~ 128.0
+		radius = 5.0
+		# Default: 1.5
+		# Range: 0.0 ~ 64.0
+		radius_per_tier = 1.5
+		#Uncharged casts: projectiles in all.
+		# Default: 12.0
+		# Range: 1.0 ~ 2000.0
+		drops = 12.0
+		# Default: 6.0
+		# Range: 0.0 ~ 500.0
+		drops_per_tier = 6.0
+		#How long it rains.
+		# Default: 3.0
+		# Range: 0.5 ~ 120.0
+		seconds = 3.0
+		# Default: 0.4
+		# Range: 0.0 ~ 60.0
+		seconds_per_tier = 0.4
+		#Falling speed, blocks per tick.
+		# Default: 0.6
+		# Range: 0.1 ~ 4.0
+		speed = 0.6
+		# Default: 0.1
+		# Range: 0.0 ~ 2.0
+		speed_per_tier = 0.1
+		#Damage of each projectile.
+		# Default: 4.0
+		# Range: 0.0 ~ 1000000.0
+		damage = 4.0
+		# Default: 1.5
+		# Range: 0.0 ~ 1000000.0
+		damage_per_tier = 1.5
+		#Hardest block a projectile breaks (stone 1.5, deepslate 3, obsidian 50).
+		# Default: 2.0
+		# Range: 0.0 ~ 1000000.0
+		hardness = 2.0
+		# Default: 2.5
+		# Range: 0.0 ~ 1000000.0
+		hardness_per_tier = 2.5
+		#Each projectile breaks the block it hits and those within this many blocks per tier (rounded down).
+		# Default: 0.25
+		# Range: 0.0 ~ 4.0
+		blast_per_tier = 0.25
+		#Rain form: damage each Amplify adds to every projectile.
+		# Default: 2.0
+		# Range: 0.0 ~ 1000000.0
+		amplify_damage = 2.0
+		#Rain form: seconds each Extend Time adds.
+		# Default: 2.0
+		# Range: 0.0 ~ 120.0
+		extend_seconds = 2.0
+		#Rain form: falling speed each Accelerate adds.
+		# Default: 0.3
+		# Range: 0.0 ~ 4.0
+		accelerate_speed = 0.3
+		#Charged (and orb) casts: projectiles per 100 blocks of the circle's area, per second, so a bigger circle rains
+		#as thick or thicker. Tier 1 matches an uncharged cast.
+		# Default: 3.5
+		# Range: 0.1 ~ 1000.0
+		density = 3.5
+		# Default: 0.5
+		# Range: 0.0 ~ 1000.0
+		density_per_tier = 0.5
+		#Charged casts: at most this many projectiles a second, however big the circle (server load).
+		# Default: 100.0
+		# Range: 1.0 ~ 2000.0
+		max_drops_per_second = 100.0
+
+#Workers' tithe: each time a worker does its job (MineColonies' hut statistics: crafting, harvesting, building...)
+#the colony's Heart gains a little source. It flies from the worker into the Heart and goes in when it lands;
+#past a full Heart it overflows into the colony's jars as the keeper's does. Needs a bound Heart.
+[work_tithe]
+	enabled = true
+	#Multiplier on every rate below.
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	multiplier = 1.0
+	#A hut sends what it has earned at most this often (one arc each time).
+	# Default: 5.0
+	# Range: 0.5 ~ 600.0
+	interval_seconds = 5.0
+	#Source per count of a MineColonies hut statistic, "statistic=source". Fractions add up over time.
+	#Statistics not listed give nothing. Ids: com.minecolonies.api.util.constant.StatisticsConstants.
+	rates = ["items_crafted_detail=1", "items_smelted_detail=0.5", "items_baked_detail=1", "food_cooked_detail=1", "items_brewed=2", "items_enchanted=5", "ores_broken=0.5", "items_composted=0.25", "product_collected=0.5", "item_obtained=0.25", "ingredients_harvested=0.5", "flowers_picked=1", "items_collected=0.5", "breeding_attempts=1", "animals_butchered=1", "milking_attempts=1", "items_discovered=0.25", "trips_completed=10", "horses_trained=2", "mounts_readied=1", "roundups_completed=2", "blocks_placed=0.2", "build_built=50", "build_upgraded=50", "build_repaired=20", "build_removed=10", "deliveries_made=1", "pickups_made=1", "food_served_detail=0.5", "diseases_treated=5", "graves_dug=2", "citizens_resurrected=25", "lessons_given=1", "int_leveled=1", "research_completed=100", "mob_killed=3"]

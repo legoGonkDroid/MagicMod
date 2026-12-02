@@ -1,0 +1,21 @@
+filename = 'adamsarsplus-1.21.1-6.0.5.jar'
+name = "Adam's Ars Plus"
+side = 'server'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'adamsarsplus-1.21.1-6.0.5.jar'
+
+[download]
+hash = '47342d8c1008ae5e91b41b1cd1d5c0bc4251a717'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8917630
+project-id = 1011093
+
+[[x-prismlauncher-dependencies]]
+addonId = '401955'
+type = 'REQUIRED'

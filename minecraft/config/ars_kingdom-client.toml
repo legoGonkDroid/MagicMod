@@ -1,0 +1,10 @@
+#The source bar shown while charging an orb.
+[orb_hud]
+	#Pixels right of the middle of the screen.
+	# Default: 0
+	# Range: -4000 ~ 4000
+	x_offset = 0
+	#Pixels above its usual place over the hotbar.
+	# Default: 0
+	# Range: -4000 ~ 4000
+	y_offset = 0

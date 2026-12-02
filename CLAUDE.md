@@ -59,8 +59,10 @@ so launchers prompt players to download them by hand. Keep the README table of m
 
 ## Our dev mods in this instance
 Source lives in `~/Projects/minecraft/mods/` (separate repos):
-- `ars_kingdom` — `legoGonkDroid/ArsKingdom` (in development; see its `CLAUDE.md` and `PLAN.md`).
-- `ars_resources` — `legoGonkDroid/ArsReSources` (released on CurseForge as `ars-resources`).
+- `ars_kingdom` — `legoGonkDroid/ArsKingdom` (0.0.3, 2026-12-02; hand-dropped jar, see its `CLAUDE.md`).
+- `ars_resources` — `legoGonkDroid/ArsReSources` (0.0.1, on CurseForge as `ars-resources`; tracked by
+  `.index/ars-resources.pw.toml` since 2026-12-02, so it ships with the pack).
+- `minecolonies_prefabs` — `legoGonkDroid/MinecoloniesPrefabs` (0.0.1; hand-dropped jar).
 
 To test: `./gradlew build` in the mod repo, then copy `build/libs/<mod>-1.21.1-<version>.jar` into
 `minecraft/mods/` (replace the old jar). **Never replace the jar while MagicMod is running** (check `pgrep -a java | grep -q prism-instances/MagicMod`): the game reads classes
