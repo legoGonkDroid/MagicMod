@@ -59,7 +59,8 @@ so launchers prompt players to download them by hand. Keep the README table of m
 
 ## Our dev mods in this instance
 Source lives in `~/Projects/minecraft/mods/` (separate repos):
-- `ars_kingdom` — `legoGonkDroid/ArsKingdom` (0.0.3, 2026-12-02; hand-dropped jar, see its `CLAUDE.md`).
+- `ars_kingdom` — `legoGonkDroid/ArsKingdom` (0.0.3, on CurseForge as project 1830028; tracked by
+  `.index/ars-kingdom.pw.toml` since 2026-12-04, so it ships with the pack; see its `CLAUDE.md`).
 - `ars_resources` — `legoGonkDroid/ArsReSources` (0.0.1, on CurseForge as `ars-resources`; tracked by
   `.index/ars-resources.pw.toml` since 2026-12-02, so it ships with the pack).
 - `minecolonies_prefabs` — `legoGonkDroid/MinecoloniesPrefabs` (0.0.1; hand-dropped jar).

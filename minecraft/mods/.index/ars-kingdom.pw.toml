@@ -1,0 +1,41 @@
+filename = 'ars_kingdom-1.21.1-0.0.3.jar'
+name = 'Ars Kingdom'
+side = 'server'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+x-prismlauncher-version-number = 'Ars Kingdom 0.0.3'
+
+[download]
+hash = 'a6f65ac8676d31b56d84c3592d4d073f6599ef32'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9978496
+project-id = 1830028
+
+[[x-prismlauncher-dependencies]]
+addonId = '245506'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1557102'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '298744'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '309927'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1628280'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '401955'
+type = 'REQUIRED'

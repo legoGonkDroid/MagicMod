@@ -1,19 +1,19 @@
-filename = 'ArsNouveauPerformanceOptimization-1.21.1-1.2.0.jar'
+filename = 'ArsNouveauPerformanceOptimization-1.21.1-1.3.0.jar'
 name = 'Ars Nouveau Performance Optimization'
 side = 'server'
 x-prismlauncher-loaders = [ 'neoforge' ]
 x-prismlauncher-mc-versions = [ '1.21.1' ]
 x-prismlauncher-release-type = 'release'
-x-prismlauncher-version-number = 'ArsNouveauPerformanceOptimization-1.21.1-1.2.0.jar'
+x-prismlauncher-version-number = 'ArsNouveauPerformanceOptimization-1.21.1-1.3.0.jar'
 
 [download]
-hash = 'aae30590c03b562419359db0822e143b7030e430'
+hash = 'c0ee722c1aa0d2909b5e36a80a4042d2ecbc6426'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
 url = ''
 
 [update.curseforge]
-file-id = 9380519
+file-id = 9978416
 project-id = 1730031
 
 [[x-prismlauncher-dependencies]]

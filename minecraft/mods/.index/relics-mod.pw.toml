@@ -1,29 +1,25 @@
-filename = 'relics-1.21.1-0.12.11.jar'
+filename = 'relics-1.21.1-0.12.13.jar'
 name = 'Relics'
 side = 'server'
 x-prismlauncher-loaders = [ 'neoforge' ]
 x-prismlauncher-mc-versions = [ '1.21.1' ]
 x-prismlauncher-release-type = 'beta'
-x-prismlauncher-version-number = 'relics-1.21.1-0.12.11.jar'
+x-prismlauncher-version-number = 'relics-1.21.1-0.12.13.jar'
 
 [download]
-hash = '2a21b9d771375f8dca1dd43cc78f9ce05f804461'
+hash = '04a167c548332404bacf9355f197cb84a8107804'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
 url = ''
 
 [update.curseforge]
-file-id = 9339150
+file-id = 9929862
 project-id = 445274
-
-[[x-prismlauncher-dependencies]]
-addonId = '916747'
-type = 'REQUIRED'
 
 [[x-prismlauncher-dependencies]]
 addonId = '309927'
 type = 'REQUIRED'
 
 [[x-prismlauncher-dependencies]]
-addonId = '422301'
-type = 'OPTIONAL'
+addonId = '916747'
+type = 'REQUIRED'
